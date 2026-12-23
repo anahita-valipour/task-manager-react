@@ -1,6 +1,8 @@
 import { useState } from "react";
 
 import TaskItem from "./TaskItem";
+import TakList from "./TakList";
+import TaskStatus from "./TaskStatus";
 
 function TaskManager() {
   const [tasks, setTasks] = useState([]);
@@ -63,6 +65,9 @@ function TaskManager() {
       return b.id - a.id;
     }
   });
+  const totalCount=filterdtask.length
+  const doneCount=filterdtask.filter((t) => t.done).length
+  const pendingCount=filterdtask.filter((t) =>! t.done).length
 
   return (
     <div className="min-h-screen bg-[#1e1e2e] px-4 py-10 sm:py-16">
@@ -90,12 +95,7 @@ function TaskManager() {
           </button>
         </form>
 
-        <div className="task-states flex items-center justify-between rounded-lg bg-[#2b2a3d] px-4 py-3 text-sm font-bold text-white sm:px-8">
-          <span>Total:{filterdtask.length}</span>
-          <span>Done:{filterdtask.filter((t) => t.done).length}</span>
-          <span>Pending:{filterdtask.filter((t) => !t.done).length}</span>
-        </div>
-
+<TaskStatus total={totalCount} done={doneCount} pending={pendingCount}/>
         <div className="task-controls flex gap-3">
           <input
             type="text"
@@ -150,21 +150,7 @@ function TaskManager() {
           </button>
         </div>
       </div>
-
-      {tasks.length === 0 ? (
-        <p className="text-center text-sm text-gray-400">no task yet</p>
-      ) : (
-        <div className="mx-auto flex w-full max-w-lg flex-col gap-2">
-          {finalTask.map((task) => (
-            <TaskItem
-              key={task.id}
-              task={task}
-              onToggle={handeleToggle}
-              onDelete={handeleDelete}
-            />
-          ))}
-        </div>
-      )}
+      <TakList tasks={finalTask} onDelete={handeleDelete}  onToggle={handeleToggle}/>
     </div>
   );
 }
